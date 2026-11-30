@@ -13,6 +13,12 @@
 // (clignotement désagréable), vue d'ensemble à l'ouverture et son bouton (on
 // perd la « constellation »), arcs aplatis.
 //
+// Essai « constellation » (2026-11-30, en écho aux constellations
+// transférentielles) : fond de nuit, halo autour des nœuds plus fort pour les
+// plus reliés, liens plus pâles ; un clic sur un nœud allume sa constellation
+// (lui et ses voisins), un clic sur le fond (ou Échap dans la recherche) l'éteint. Au clic et non
+// au survol, pour ne pas retrouver le clignotement.
+//
 // Module exporté (dynamicPaths) : pixflowave.fr l'importe aussi.
 //   import {graphe} from "https://framework.neguentropie.art/graphiques/graphe.js";
 //   element.append(await graphe());
@@ -21,7 +27,9 @@ import {FileAttachment} from "observablehq:stdlib";
 import {appliquerForces, rayonNoeud} from "./forces.js";
 
 const PALETTE = ["#ffc536", "#e7eeff", "#ffe29b", "#e7fff8", "#ffd671", "#ffe7ee", "#fff1ce", "#f8e7ff", "#ffe9b4", "#fff8e7"];
-const FOND = "#565656";
+const FOND = "#0b0d14";       // nuit bleutée (essai constellation ; avant : #565656, la charte)
+const CHAMP = "rgba(28, 31, 44, 0.92)"; // fond de la recherche sur la nuit
+const ETEINT = 0.12;          // opacité de ce qui est hors de la constellation allumée
 const TAILLE_ETIQUETTE = 11; // px à l'écran
 const TAILLE_TYPE = 9;       // px à l'écran, type des liens
 const LONGUEUR_MAX = 34;     // caractères avant « … »
@@ -62,7 +70,7 @@ export async function graphe({hauteur = "100%"} = {}) {
     .style("display", "flex").style("align-items", "center").style("gap", "10px");
   const zoneChamp = searchContainer.append("div").style("position", "relative");
 
-  const champ = (sel) => sel.style("background", "rgba(86, 86, 86, 0.9)").style("color", "#fff8e7").style("font-size", "14px")
+  const champ = (sel) => sel.style("background", CHAMP).style("color", "#fff8e7").style("font-size", "14px")
     .style("font-family", POLICE);
   const searchInput = champ(zoneChamp.append("input"))
     .attr("type", "search").attr("placeholder", "Rechercher un point...").attr("aria-label", "Rechercher un point du graphe")
@@ -72,7 +80,7 @@ export async function graphe({hauteur = "100%"} = {}) {
     .attr("id", "graphe-suggestions").attr("role", "listbox")
     .style("position", "absolute").style("top", "100%").style("left", "0").style("margin", "4px 0 0").style("padding", "0")
     .style("list-style", "none").style("width", "320px").style("max-height", "260px").style("overflow-y", "auto")
-    .style("background", "rgba(77, 77, 77, 0.97)").style("border", "1px solid #7a7a7a").style("border-radius", "4px")
+    .style("background", "rgba(22, 25, 36, 0.97)").style("border", "1px solid #3a3f55").style("border-radius", "4px")
     .style("font-size", "13px").style("font-family", POLICE).style("font-weight", GRAISSE).style("display", "none");
   const resultCounter = champ(searchContainer.append("div"))
     .style("padding", "10px").style("font-weight", "bold").style("display", "none").text("0/0");
@@ -97,13 +105,23 @@ export async function graphe({hauteur = "100%"} = {}) {
     .style("font-weight", GRAISSE);
   const g = svg.append("g");
 
-  svg.append("defs").selectAll("marker").data(types).join("marker")
+  const defs = svg.append("defs");
+  // Halo : dégradé radial, opaque au centre, transparent au bord
+  for (const [id, teinte] of [["halo-creme", "#fff8e7"], ["halo-or", "#ffc536"]]) {
+    const grad = defs.append("radialGradient").attr("id", id);
+    grad.append("stop").attr("offset", "0%").attr("stop-color", teinte).attr("stop-opacity", 0.55);
+    grad.append("stop").attr("offset", "35%").attr("stop-color", teinte).attr("stop-opacity", 0.18);
+    grad.append("stop").attr("offset", "100%").attr("stop-color", teinte).attr("stop-opacity", 0);
+  }
+  const eclat = d3.scaleSqrt().domain([0, d3.max(nodes, (d) => d.degre) || 1]).range([0.25, 1]);
+
+  defs.selectAll("marker").data(types).join("marker")
     .attr("id", (d, i) => `fleche-graphe-${i}`)
     .attr("viewBox", "0 -5 10 10").attr("refX", 15).attr("refY", -0.5)
     .attr("markerWidth", 3).attr("markerHeight", 3).attr("orient", "auto")
     .append("path").attr("fill", color).attr("d", "M0,-5L10,0L0,5");
 
-  const link = g.append("g").attr("fill", "none").attr("stroke-opacity", 0.6).attr("stroke-width", 1)
+  const link = g.append("g").attr("fill", "none").attr("stroke-opacity", 0.35).attr("stroke-width", 0.8)
     .selectAll("g.link").data(links).join("g").attr("class", "link");
   link.append("path")
     .attr("stroke", (d) => color(d.type))
@@ -133,9 +151,16 @@ export async function graphe({hauteur = "100%"} = {}) {
         event.subject.fy = null;
       }));
   node.append("title").text((d) => d.id);
+  node.append("circle")
+    .attr("class", "halo")
+    .attr("fill", (d) => (d.enfants > 0 ? "url(#halo-creme)" : "url(#halo-or)"))
+    .attr("r", (d) => rayon(d.degre) * 3.5)
+    .attr("opacity", (d) => eclat(d.degre))
+    .style("pointer-events", "none");
   const cercle = node.append("circle")
     .attr("fill", (d) => (d.enfants > 0 ? "#fff8e7" : "#ffc536"))
-    .attr("r", (d) => rayon(d.degre));
+    .attr("r", (d) => rayon(d.degre))
+    .style("cursor", "pointer");
   const etiquette = node.append("a")
     .attr("href", (d) => d.url || null).attr("target", "_blank").attr("rel", "noopener")
     .style("text-decoration", "none")
@@ -173,6 +198,8 @@ export async function graphe({hauteur = "100%"} = {}) {
 
   let resultats = new Set(); // résultats de la recherche (toujours nommés)
   let cible = null;          // résultat courant
+  let allume = null;         // nœud dont la constellation est allumée
+  let constellation = new Set();
 
   // Étiquettes sans chevauchement : placées par ordre d'importance (résultat
   // courant, résultats, puis les plus reliés) ; une étiquette qui en
@@ -183,14 +210,14 @@ export async function graphe({hauteur = "100%"} = {}) {
     const f = TAILLE_ETIQUETTE / a;
     const boites = [];
     const libre = (b) => !boites.some((c) => b.x0 < c.x1 && c.x0 < b.x1 && b.y0 < c.y1 && c.y0 < b.y1);
-    const priorite = (d) => (d === cible ? 0 : resultats.has(d) ? 1 : 2);
+    const priorite = (d) => (d === cible || d === allume ? 0 : resultats.has(d) ? 1 : constellation.has(d) ? 2 : 3);
     const noeuds = new Set();
-    const candidats = nodes.filter((d) => d.degre >= s || resultats.has(d))
+    const candidats = nodes.filter((d) => (allume ? constellation.has(d) : d.degre >= s) || resultats.has(d))
       .sort((p, q) => priorite(p) - priorite(q) || q.degre - p.degre);
     for (const d of candidats) {
       const x0 = d.x + rayon(d.degre) + 3 / a;
       const b = {x0, x1: x0 + 0.58 * f * abrege(d.id).length, y0: d.y - 0.6 * f, y1: d.y + 0.6 * f};
-      if (d === cible || libre(b)) { boites.push(b); noeuds.add(d); }
+      if (d === cible || d === allume || libre(b)) { boites.push(b); noeuds.add(d); }
     }
     const liens = new Set();
     if (a >= ECHELLE_TYPES) {
@@ -204,6 +231,7 @@ export async function graphe({hauteur = "100%"} = {}) {
       const ft = TAILLE_TYPE / a;
       linkLabel.each(function (l) {
         if (!dedans(l.source) || !dedans(l.target)) return;
+        if (allume && l.source !== allume && l.target !== allume) return;
         const x = +this.getAttribute("x"), y = +this.getAttribute("y");
         const w = 0.58 * ft * l.type.length;
         const b = {x0: x - w / 2, x1: x + w / 2, y0: y - 0.6 * ft, y1: y + 0.6 * ft};
@@ -229,6 +257,25 @@ export async function graphe({hauteur = "100%"} = {}) {
       .attr("stroke", (d) => (d === cible ? "#ffffff" : resultats.has(d) ? "#e7eeff" : null))
       .attr("stroke-width", (d) => (d === cible ? 4 : resultats.has(d) ? 2 : null));
   }
+
+  // --- Constellation : un clic sur un nœud l'allume avec ses voisins
+  function allumer(d) {
+    allume = d === allume ? null : d;
+    constellation = new Set();
+    if (allume) {
+      constellation.add(allume);
+      for (const l of links) {
+        if (l.source === allume) constellation.add(l.target);
+        if (l.target === allume) constellation.add(l.source);
+      }
+    }
+    const t = svg.transition().duration(400);
+    node.transition(t).style("opacity", (n) => (!allume || constellation.has(n) ? 1 : ETEINT));
+    link.transition(t).style("opacity", (l) => (!allume || l.source === allume || l.target === allume ? 1 : ETEINT / 2));
+    majAffichage();
+  }
+  cercle.on("click", (event, d) => { event.stopPropagation(); allumer(d); });
+  svg.on("click", () => { if (allume) allumer(allume); });
 
   let image = 0;
   const zoom = d3.zoom().scaleExtent([0.1, 8]).on("zoom", (event) => {
@@ -364,6 +411,7 @@ export async function graphe({hauteur = "100%"} = {}) {
       aller();
       suggestions.style("display", "none");
     } else if (event.key === "Escape") {
+      if (allume) allumer(allume);
       this.value = "";
       effacer();
       revenir();
