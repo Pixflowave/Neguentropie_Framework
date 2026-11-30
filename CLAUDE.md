@@ -11,6 +11,7 @@ https://framework.neguentropie.art/
   - Pour limiter les déploiements (souhait d'Erwan, 2026-11-19) : commiter en local au fil de l'eau et ne pousser qu'une fois le lot terminé.
 - `npm run dev` : aperçu local · `npm run build` : génère `dist/`.
 - Répondre en français. Ne faire de commit ou de push qu'avec l'accord d'Erwan.
+- **Documentation Framework, Plot, D3 et notebooks en local** (2026-11-30) : avant de chercher sur le web, lire l'index [/Volumes/M2SSD/Developpement/docs-observable/sortie/llms.txt](/Volumes/M2SSD/Developpement/docs-observable/sortie/llms.txt), puis seulement les pages utiles (`sortie/framework/…`, `sortie/plot/…`). `framework.md` (~82 k jetons) et `plot.md` (~153 k) contiennent tout, mais sont gros. Pour rafraîchir : `python3 construire.py` dans `docs-observable/` (voir son README).
 - **Police** : Raleway sur tout le site, hébergée dans le dépôt depuis le 2026-11-19 (plus aucun appel à Google Fonts).
   - Fichiers sources : [polices/](polices/) (jeu latin, droit et italique, variable 100-900, paquet `@fontsource-variable/raleway` 5.1.1, licence OFL dans `polices/OFL.txt`).
   - `npm run police` ([scripts/generer-police.mjs](scripts/generer-police.mjs)) les intègre en base64 dans [src/raleway.css](src/raleway.css) et dans la vue 3D, entre les marqueurs `raleway:debut` et `raleway:fin`. Ce passage par le base64 est nécessaire, car Framework (esbuild) ne sait pas copier un fichier `.woff2` référencé dans le CSS.
