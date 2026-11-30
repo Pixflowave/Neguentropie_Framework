@@ -9,6 +9,7 @@ on:
       - "**/AGENTS.md"
       - "**/CLAUDE.md"
       - "scripts/**"
+      - "archives/**"
   # Run this workflow when triggered manually in GitHub’s UI.
   workflow_dispatch: {}
 
