@@ -10,10 +10,12 @@ export function cadre(contenu, {titre, notebook, hauteur} = {}) {
   const plein = document.createElement("button");
   plein.type = "button";
   plein.textContent = "Plein écran";
-  plein.addEventListener("click", () => zone.requestFullscreen?.());
+  plein.addEventListener("click", () => (zone.requestFullscreen ? zone.requestFullscreen() : zone.webkitRequestFullscreen?.()));
 
   const legende = document.createElement("figcaption");
-  legende.append(plein);
+  // Sur iPhone, un élément de page ne peut pas passer en plein écran :
+  // bouton masqué plutôt qu'inerte (standard, ou préfixé pour Safari sur iPad).
+  if (document.fullscreenEnabled || document.webkitFullscreenEnabled) legende.append(plein);
   if (notebook) {
     const lien = document.createElement("a");
     lien.href = `https://observablehq.com/${notebook}`;

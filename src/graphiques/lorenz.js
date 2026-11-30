@@ -52,7 +52,10 @@ export async function lorenz(options = {}) {
   };
 
   const svg = element("svg", {viewBox: `0 0 ${width} ${height}`, preserveAspectRatio: "xMidYMid meet", role: "img"});
-  svg.style.cssText = "display:block;width:100%;height:auto;background:#565656";
+  // Même nuit que le graphe réticulé (2026-11-30) : les deux graphiques sont
+  // côte à côte sur l'accueil de pixflowave.fr. Le point gris est figuré par
+  // le point en bout de trajectoire, pas par le fond.
+  svg.style.cssText = "display:block;width:100%;height:auto;background:#0b0d14";
   element("title", {}, svg).textContent = "Attracteur étrange de Lorenz tracé sur la carte Airocean";
 
   // Style Fediverse : dégradé circulaire sur la largeur de la carte, comme le tour de

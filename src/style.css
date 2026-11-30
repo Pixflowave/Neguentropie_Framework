@@ -47,7 +47,7 @@ a[href][style*="border"] {
   width: 100%;
   overflow: hidden;
   border-block: 1px solid #bdbab5;      /* --rule de pixflowave.fr */
-  background: var(--theme-background);
+  background: #0b0d14;                  /* nuit des graphiques (graphe réticulé, Lorenz) */
   color: var(--theme-foreground);
 }
 .notebook-graphe:fullscreen {
