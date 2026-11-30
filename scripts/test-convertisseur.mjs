@@ -1,4 +1,4 @@
-// Tests du convertisseur bibliographique (cas de audit-convertisseur/CLAUDE.md).
+// Tests du convertisseur bibliographique (cas de audit-convertisseur/AGENTS.md).
 // Lancer : npm run test:convertisseur   (aucune requête réseau)
 
 import assert from "node:assert/strict";
