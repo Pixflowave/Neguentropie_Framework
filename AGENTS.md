@@ -117,7 +117,7 @@ C'est un fichier HTML autonome qui utilise three.js r128 (cdnjs) et OrbitControl
 - Une ancienne version de `sites.json.js` proposée dans le chat interrogeait Overpass au build : obsolète, ne pas la reprendre.
 - **Questions ouvertes** (2026-12-10) :
   - Conditions d'usage de la couche geodienste.ch (surfaces de biodiversité) pour une page publique : incertaines, à demander au support de geodienste.ch (support@geodienste.kgk-cgc.ch).
-  - Codes d'utilisation 931 et 999, absents du catalogue OFAG ID153 2026 (vérifié le 2026-12-10) : type inconnu jusqu'à éclaircissement. Pour le 999, regarder d'abord le canton de la parcelle, puis écrire à son service de l'agriculture : Valais (sca@admin.vs.ch, identifiant `VS_2025_…`) ou Vaud. La page affiche déjà « Code … (absent du catalogue fédéral 2026) » pour tout code absent de `codesSPB`, dans [src/enveloppe-icosaedrique-3d.md](src/enveloppe-icosaedrique-3d.md).
+  - Codes d'utilisation 931 et 999, absents du catalogue OFAG ID153 2026 (vérifié le 2026-12-10) : type inconnu jusqu'à éclaircissement. Le 999 vu par Erwan est vaudois : `VD_2025_E57020070_2`, 57,06 ha, année 2025. Hypothèse, non confirmée : surface herbagère ou à litière riche en espèces en région d'estivage (alpage), seule catégorie, avec les vergers, que le modèle OFAG admet en qualité II sans qualité I. À demander un jour au canton de Vaud (DGAV, paiements directs : info.paiementsdirects@vd.ch), en citant cette référence ; rien d'urgent, pas envoyé (choix d'Erwan, 2026-12-10) ; pour une parcelle valaisanne, sca@admin.vs.ch. La page affiche déjà « Code … (absent du catalogue fédéral 2026) » pour tout code absent de `codesSPB`, dans [src/enveloppe-icosaedrique-3d.md](src/enveloppe-icosaedrique-3d.md).
 
 ## Historique récent
 
