@@ -108,12 +108,16 @@ C'est un fichier HTML autonome qui utilise three.js r128 (cdnjs) et OrbitControl
 - Les terrains de 1 ha ou plus situés dans un rayon de 2 km sont précalculés par `npm run terrains` (sortie dans [src/data/terrains.json](src/data/terrains.json)), ou `npm run terrains -- "Nom"` pour un seul site. Le résultat est reproductible (tri par distance, puis surface, puis contour).
   - Les multipolygones sont pris en compte : `contour` vaut `[[lat, lon], …]` pour un polygone simple, `[extérieur, trou…]` pour un polygone à trous, `[[extérieur, trou…], …]` pour plusieurs parties. `L.polygon` accepte les trois formes telles quelles.
   - Le champ `osm` de `terrains.json` donne la date des données OSM.
-- Aérodromes : pas de recherche de terrain. On y décolle avec l'accord du gestionnaire.
+- Aérodromes : ce sont de vrais sites de décollage, avec l'accord du gestionnaire ou de la tour (les montgolfières ont un transpondeur). Ne pas les exclure d'office ; pas de recherche de terrain autour.
+- **Codes d'utilisation des surfaces** (`codesSPB` dans [src/enveloppe-icosaedrique-3d.md](src/enveloppe-icosaedrique-3d.md)), comparés le 2026-12-10 au [catalogue OFAG ID153, 2026](https://www.blw.admin.ch/dam/fr/sd-web/iXtOlVQkhfsJ/Mod%C3%A8le_Surfaces_agricoles_cultiv%C3%A9es_ID153_ann%C3%A9e_de_r%C3%A9f%C3%A9rence_2026.pdf) : tous les codes de la page y sont, avec le bon sens.
+  - Utiles pour un décollage : 556 jachère florale, 557 jachère tournante, 559 ourlet sur terre assolée, 572 bande semée pour organismes utiles ; herbages 611, 612, 617, 618 et 635 (prairie riveraine ; 634 n'existe pas dans le catalogue).
+  - À écarter : vignes (701, 717, 735), vergers et arbres.
+  - 595, 858, 908, 924, 926, 927 et 928 ajoutés le 2026-12-10 : présents dans le catalogue, ils s'affichaient à tort « absent du catalogue fédéral 2026 ». Tous les codes SPB du catalogue (tableau 30) sont maintenant dans la page.
 - Résultat du 2026-11-18 : 1 120 terrains (932 avec Overpass, qui ne prenait que les `way`) ; Gruyères en a 16 et Château de Chillon 7, contre 0 avant. Le fichier passe de 0,9 à 2,1 Mo, surtout à cause des grands pâturages en multipolygone (Sainte-Croix, Gstaad).
 - Une ancienne version de `sites.json.js` proposée dans le chat interrogeait Overpass au build : obsolète, ne pas la reprendre.
 - **Questions ouvertes** (2026-12-10) :
-  - Conditions d'usage de la couche geodienste.ch (surfaces de biodiversité) pour une page publique : incertaines, à demander au support de geodienste.ch.
-  - Codes d'utilisation 931 et 999, signalés absents du catalogue OFAG ID153 2026 : type inconnu jusqu'à éclaircissement (vérifier d'abord le canton de la parcelle). La page affiche déjà « Code … (absent du catalogue fédéral 2026) » pour tout code absent de `codesSPB`, dans [src/enveloppe-icosaedrique-3d.md](src/enveloppe-icosaedrique-3d.md).
+  - Conditions d'usage de la couche geodienste.ch (surfaces de biodiversité) pour une page publique : incertaines, à demander au support de geodienste.ch (support@geodienste.kgk-cgc.ch).
+  - Codes d'utilisation 931 et 999, absents du catalogue OFAG ID153 2026 (vérifié le 2026-12-10) : type inconnu jusqu'à éclaircissement. Pour le 999, regarder d'abord le canton de la parcelle, puis écrire à son service de l'agriculture : Valais (sca@admin.vs.ch, identifiant `VS_2025_…`) ou Vaud. La page affiche déjà « Code … (absent du catalogue fédéral 2026) » pour tout code absent de `codesSPB`, dans [src/enveloppe-icosaedrique-3d.md](src/enveloppe-icosaedrique-3d.md).
 
 ## Historique récent
 

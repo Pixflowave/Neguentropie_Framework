@@ -210,7 +210,7 @@ async function afficherTerrains(p, seuil, centrer = true) {
 const codesSPB = {
   "556": "Jachère florale", "557": "Jachère tournante", "559": "Ourlet sur terre assolée",
   "572": "Bande semée pour organismes utiles",
-  "594": "SPB spécifique à la région (terres ouvertes)",
+  "594": "SPB spécifique à la région (terres ouvertes)", "595": "SPB spécifique à la région (autres terres ouvertes)",
   "611": "Prairie extensive", "612": "Prairie peu intensive",
   "617": "Pâturage extensif", "618": "Pâturage boisé",
   "622": "Prairie de fauche d'estivage (type extensive)", "623": "Prairie de fauche d'estivage (type peu intensive)",
@@ -218,8 +218,12 @@ const codesSPB = {
   "693": "SPB spécifique à la région (pâturages)", "694": "SPB spécifique à la région (prairies)",
   "701": "Vigne", "717": "Vigne à biodiversité naturelle", "735": "Vigne (SPB spécifique à la région)",
   "851": "Surface à litière", "852": "Haie, bosquet champêtre, berge boisée",
+  "858": "Haie, bosquet champêtre, berge boisée (SPB spécifique à la région)",
   "904": "Fossé humide, mare, étang", "905": "Surface rudérale, tas d'épierrage, rocher", "906": "Mur de pierres sèches",
-  "921": "Arbres fruitiers haute-tige", "922": "Noyers", "923": "Châtaigniers", "950": "Bande culturale extensive",
+  "908": "SPB spécifique à la région",
+  "921": "Arbres fruitiers haute-tige", "922": "Noyers", "923": "Châtaigniers",
+  "924": "Arbres isolés indigènes, allées d'arbres", "926": "Autres arbres", "927": "Autres arbres (SPB spécifique à la région)",
+  "928": "Autres éléments (SPB spécifique à la région)", "950": "Bande culturale extensive",
   "930": "Pâturage d'estivage", "933": "Pâturage communautaire", "935": "Prairie de fauche d'estivage", "936": "Surface à litière (estivage)"
 };
 const codesJachere = new Set(["556", "557"]);
