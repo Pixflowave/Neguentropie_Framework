@@ -110,6 +110,10 @@ C'est un fichier HTML autonome qui utilise three.js r128 (cdnjs) et OrbitControl
   - Le champ `osm` de `terrains.json` donne la date des données OSM.
 - Aérodromes : pas de recherche de terrain. On y décolle avec l'accord du gestionnaire.
 - Résultat du 2026-11-18 : 1 120 terrains (932 avec Overpass, qui ne prenait que les `way`) ; Gruyères en a 16 et Château de Chillon 7, contre 0 avant. Le fichier passe de 0,9 à 2,1 Mo, surtout à cause des grands pâturages en multipolygone (Sainte-Croix, Gstaad).
+- Une ancienne version de `sites.json.js` proposée dans le chat interrogeait Overpass au build : obsolète, ne pas la reprendre.
+- **Questions ouvertes** (2026-12-10) :
+  - Conditions d'usage de la couche geodienste.ch (surfaces de biodiversité) pour une page publique : incertaines, à demander au support de geodienste.ch.
+  - Codes d'utilisation 931 et 999, signalés absents du catalogue OFAG ID153 2026 : type inconnu jusqu'à éclaircissement (vérifier d'abord le canton de la parcelle). La page affiche déjà « Code … (absent du catalogue fédéral 2026) » pour tout code absent de `codesSPB`, dans [src/enveloppe-icosaedrique-3d.md](src/enveloppe-icosaedrique-3d.md).
 
 ## Historique récent
 
